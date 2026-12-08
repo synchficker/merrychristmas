@@ -2,194 +2,133 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Merry Christmas!, Sayang Q 🎄🎆</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Merry Christmas!, Sayang Q 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  :root{ --merah:#e11d48; --hijau:#16a34a; --emas:#f59e0b; --langit:#bfe9ff; --pink:#ffe0ec; --krem:#fff3c4; --teks:#1e293b; }
-  html,body{ height:100%; }
-  body{
-    font-family:'Poppins',sans-serif; color:var(--teks); overflow:hidden; position:relative;
-    background:
-      radial-gradient(circle at 15% 12%, rgba(255,255,255,.95) 0 60px, transparent 62px),
-      radial-gradient(circle at 85% 20%, rgba(255,236,150,.9) 0 70px, rgba(255,236,150,.35) 71px 130px, transparent 132px),
-      linear-gradient(170deg, var(--langit) 0%, var(--pink) 55%, var(--krem) 100%);
-  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ font-family:'Poppins',sans-serif; background:#0f172a; overflow-x:hidden; min-height:100vh; min-height:100dvh; padding-bottom:max(2rem,env(safe-area-inset-bottom)); padding-left:max(1rem,env(safe-area-inset-left)); padding-right:max(1rem,env(safe-area-inset-right)); }
   .font-judul{ font-family:'Playfair Display',serif; }
-
-  /* Bukit salju & pohon di bawah */
-  .bukit{ position:fixed; bottom:-60px; width:70vw; height:160px; background:#fff; border-radius:50% 50% 0 0; box-shadow:0 -6px 20px rgba(147,197,253,.5); z-index:0; }
-  .bukit.a{ left:-15vw; } .bukit.b{ right:-15vw; width:80vw; height:130px; background:#f0f9ff; }
-  .dekor-bawah{ position:fixed; bottom:6px; left:0; width:100%; display:flex; justify-content:space-around; font-size:34px; z-index:1; pointer-events:none; }
-
-  /* Lampu hias di atas */
-  .tali{ position:fixed; top:0; left:0; width:100%; height:34px; z-index:40; display:flex; justify-content:space-around; pointer-events:none;
-    border-bottom:2px solid #15803d; border-radius:0 0 50% 50% / 0 0 14px 14px; }
-  .bohlam{ width:12px; height:18px; border-radius:50% 50% 55% 55%; margin-top:10px; animation:kedip 1.2s infinite alternate; box-shadow:0 0 12px 3px currentColor; background:currentColor; }
-  .bohlam:nth-child(4n+1){ color:#ef4444; } .bohlam:nth-child(4n+2){ color:#22c55e; animation-delay:.3s; }
-  .bohlam:nth-child(4n+3){ color:#f59e0b; animation-delay:.6s; } .bohlam:nth-child(4n){ color:#3b82f6; animation-delay:.9s; }
-  @keyframes kedip{ from{ opacity:.45; transform:scale(.9);} to{ opacity:1; transform:scale(1.08);} }
-  .lampu{ animation:kedip 1s infinite alternate; }
-
-  /* Salju & bintang */
-  .salju{ position:fixed; top:-30px; pointer-events:none; z-index:2; color:#fff; text-shadow:0 0 4px #60a5fa, 0 0 8px #93c5fd; animation:jatuh linear forwards; }
-  @keyframes jatuh{ to{ transform:translateY(112vh) rotate(360deg); } }
-  .melayang{ position:fixed; z-index:1; pointer-events:none; animation:apung 5s ease-in-out infinite; }
-  @keyframes apung{ 0%,100%{ transform:translateY(0) rotate(-6deg);} 50%{ transform:translateY(-14px) rotate(6deg);} }
-
-  /* Amplop */
+  .salju{ position:fixed; top:-10px; border-radius:9999px; background:white; opacity:.9; pointer-events:none; animation: jatuh linear infinite; z-index:1; }
+  @keyframes jatuh{ to{ transform:translateY(110vh) rotate(360deg); } }
   .amplop{ transition:all .8s ease; cursor:pointer; }
-  .amplop:hover{ transform:translateY(-4px) scale(1.03); }
   .amplop.buka{ transform:scale(.95) rotate(-1deg); }
   .tutup-amplop{ transition:all .8s ease; transform-origin:top; }
   .amplop.buka .tutup-amplop{ transform:rotateX(180deg); opacity:0; }
-
-  /* Kartu */
-  .kartu{ display:none; animation:muncul 1s ease forwards; }
+  .kartu{ display:none; animation: muncul 1s ease forwards; }
   .kartu.tampil{ display:block; }
   @keyframes muncul{ from{ opacity:0; transform:translateY(30px) scale(.9);} to{ opacity:1; transform:translateY(0) scale(1);} }
-  .bingkai{ background:#fff; border:3px solid transparent; background-clip:padding-box; position:relative; }
-  .bingkai::before{ content:""; position:absolute; inset:-3px; border-radius:27px; z-index:-1;
-    background:repeating-linear-gradient(45deg,#ef4444 0 14px,#fff 14px 24px,#22c55e 24px 38px,#fff 38px 48px); }
-  .pohon{ animation:goyang 2s ease-in-out infinite; }
-  @keyframes goyang{ 0%,100%{ transform:rotate(-3deg);} 50%{ transform:rotate(3deg);} }
-  .hati{ animation:detak 1.2s ease-in-out infinite; display:inline-block; }
+  .pohon{ animation: goyang 2s ease-in-out infinite; }
+  @keyframes goyang{ 0%,100%{ transform:rotate(-2deg);} 50%{ transform:rotate(2deg);} }
+  .hati{ animation: detak 1.2s ease-in-out infinite; display:inline-block; }
   @keyframes detak{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.3);} }
-  .btn-peluk{ transition:.3s; } .btn-peluk:hover{ transform:scale(1.05); }
-  .spanduk{ background:linear-gradient(90deg,#fee2e2,#fef9c3,#dcfce7); }
-  .confetti{ position:fixed; width:10px; height:10px; top:-10px; z-index:50; pointer-events:none; animation:jatuhConfetti 3s linear forwards; }
+  .lampu{ animation: kedip 1s infinite alternate; }
+  @keyframes kedip{ from{ opacity:.4;} to{ opacity:1;} }
+  .btn-peluk{ transition:.3s; }
+  .btn-peluk:hover{ transform:scale(1.05); }
+  .confetti{ position:fixed; width:10px; height:10px; top:-10px; z-index:50; pointer-events:none; animation: jatuhConfetti 3s linear forwards; }
   @keyframes jatuhConfetti{ to{ transform:translateY(110vh) rotate(720deg); opacity:0; } }
-  @media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
 </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
-
-<!-- DEKORASI LATAR -->
-<div class="tali" id="tali"></div>
-<div class="bukit a"></div><div class="bukit b"></div>
-<div class="dekor-bawah"><span>🎄</span><span>⛄</span><span>🎁</span><span>🎄</span><span>🎁</span><span>⛄</span><span>🎄</span></div>
-<div class="melayang text-3xl" style="top:14%;left:6%">⭐</div>
-<div class="melayang text-3xl" style="top:22%;right:7%;animation-delay:1s">🎆</div>
-<div class="melayang text-2xl" style="top:48%;left:3%;animation-delay:2s">🔔</div>
-<div class="melayang text-2xl" style="top:55%;right:4%;animation-delay:1.5s">🥂</div>
-<div class="melayang text-2xl" style="top:75%;left:8%;animation-delay:.5s">🎇</div>
+<body class="flex items-center justify-center pt-16 text-white">
 
 <!-- MUSIK -->
 <audio id="musik" loop>
   <source src="pianocafe_kumi-calm-pianocandle-night-271113.mp3" type="audio/mpeg">
 </audio>
-<button id="btn-musik" class="fixed top-12 right-4 z-[60] bg-white/80 text-slate-700 shadow backdrop-blur px-3 py-2 rounded-full text-xs font-semibold">🎵 Putar Musik</button>
+<button id="btn-musik" style="top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right))" class="fixed z-[60] bg-white/20 backdrop-blur px-3 py-2 rounded-full text-xs font-semibold whitespace-nowrap">🎵 Putar Musik</button>
 
 <!-- LAYAR 1: AMPLOP -->
-<div id="layar-amplop" class="text-center relative z-10">
-  <div class="lampu text-4xl mb-2">✨🎄🎆✨</div>
-  <h1 class="font-judul text-3xl md:text-4xl font-black leading-tight text-red-600 drop-shadow-sm">Selamat Natal &amp; <br/><span class="text-green-700">Tahun Baru</span></h1>
-  <p class="text-slate-600 text-sm mt-2">Dari Syarif Usman Rangkuti • 25 Desember 2026</p>
+<div id="layar-amplop" class="text-center relative z-10 w-full">
+  <div class="lampu text-4xl mb-2">✨🎄✨</div>
+  <h1 class="font-judul text-3xl md:text-5xl font-bold leading-tight">Selamat Natal &amp;<br/>Tahun Baru</h1>
+  <p class="text-white/70 text-sm mt-2">Dari Syarif Usman Rangkuti • 25 Desember 2026</p>
 
-  <div id="amplop" class="amplop mx-auto mt-6 w-[300px] h-[200px] relative">
-    <div class="absolute inset-0 bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl shadow-2xl overflow-hidden border-4 border-amber-300 text-white">
-      <div class="tutup-amplop absolute top-0 left-0 w-full h-[110px] bg-red-700" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+  <div id="amplop" class="amplop mx-auto mt-6 w-[min(300px,85vw)] md:w-[360px] aspect-[3/2] relative">
+    <div class="absolute inset-0 bg-red-600 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="tutup-amplop absolute top-0 left-0 w-full h-[55%] bg-red-700" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
       <div class="absolute bottom-0 w-full text-center pb-3">
         <p class="text-5xl">💌</p>
         <p class="text-[11px] tracking-widest font-semibold mt-1">KLIK UNTUK MEMBUKA</p>
       </div>
     </div>
   </div>
-  <p class="text-xs text-slate-600 mt-4 animate-bounce">👆 Klik amplopnya ya...</p>
+  <p class="text-xs text-white/60 mt-4 animate-bounce">👆 Klik amplopnya, ya...</p>
 </div>
 
 <!-- LAYAR 2: KARTU -->
-<div id="layar-kartu" class="kartu relative z-10 w-full max-w-md">
-  <div class="bingkai text-neutral-900 rounded-[24px] p-6 shadow-2xl relative overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 via-amber-400 to-green-500"></div>
+<div id="layar-kartu" class="kartu relative z-10 w-full max-w-md md:max-w-lg">
+  <div class="bg-white text-neutral-900 rounded-[24px] p-5 sm:p-6 md:p-8 shadow-2xl relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 via-green-500 to-amber-400"></div>
     <div class="text-center">
       <div class="pohon text-6xl">🎄</div>
-      <h2 class="font-judul text-[28px] font-black leading-tight mt-2">Merry Christmas,<br/><span class="text-red-600" contenteditable="true">Sayangku</span> ❤️</h2>
-      <p class="text-[12px] text-gray-500 mt-1">25 Desember 2026 • Spesial Untukmu</p>
-      <p class="spanduk inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-semibold text-slate-700">🎆 &amp; Selamat Tahun Baru 2027 🥂</p>
+      <h2 class="font-judul text-2xl sm:text-[28px] md:text-[32px] font-bold leading-tight mt-2">Merry Christmas,<br/><span class="text-red-600" contenteditable="true">Sayangku</span> ❤️</h2>
+      <p class="text-[12px] md:text-[13px] text-gray-500 mt-1">25 Desember 2026 • Jesica Phetrejane</p>
     </div>
 
-    <p class="text-[13px] leading-relaxed text-neutral-700 mt-4 text-center" contenteditable="true">
-      Hai Sayang, Selamat Natal ya... 🎄<br/><br/>
-      Makasih banyak udah selalu jadi orang yang paling paham sama aku, bikin hari-hariku terasa lebih ringan, dan selalu ada buat nge'backup kerjaan aku.<br/><br/>
-      Natal tahun ini aku nggak banyak mau, cuma berharap kamu sehat terus, bahagia selalu, dan tetep jadi partner terbaikku sampai Natal-Natal ke depan, meski aku tidak bisa ikut ngerayain bareng di samping kamu. Semoga Tahun Baru 2027 membawa banyak cerita indah dan hubungan kita makin solid. 🎆
+    <p class="text-[13px] sm:text-sm md:text-[15px] leading-relaxed text-neutral-700 mt-4 text-center" contenteditable="true">
+      Hai, Sayang. Selamat Natal, ya... 🎄<br/><br/>
+      Terima kasih sudah menjadi orang yang paling sabar, paling mengerti aku, selalu membuat hari-hariku terasa lebih mudah selalu ada buat nge'backup kerjaan aku.<br/><br/>
+      Di Natal tahun ini, aku tidak meminta banyak. Aku hanya ingin kamu sehat, bahagia, dan tetap bersamaku.<br/><br/>
+      Meskipun aku tidak bisa ikut ngerayain bareng di samping kamu. Semoga Tahun Baru 2027 dan kedepannya membawa banyak cerita indah dan hubungan kita makin solid.
     </p>
 
     <div class="grid grid-cols-3 gap-2 mt-5 text-center">
-      <div class="bg-red-100 rounded-xl py-2"><p class="text-xl">🎁</p><p class="text-[10px] font-semibold">Hadiah</p><p class="text-[10px] text-gray-500">Kamu</p></div>
-      <div class="bg-green-100 rounded-xl py-2"><p class="text-xl">❤️</p><p class="text-[10px] font-semibold">Cinta</p><p class="text-[10px] text-gray-500">Selamanya</p></div>
-      <div class="bg-amber-100 rounded-xl py-2"><p class="text-xl">✨</p><p class="text-[10px] font-semibold">Doa</p><p class="text-[10px] text-gray-500">Buat Kamu</p></div>
+      <div class="bg-red-50 rounded-xl py-2"><p class="text-xl">🎁</p><p class="text-[10px] font-semibold">Hadiah</p><p class="text-[10px] text-gray-500">Kamu</p></div>
+      <div class="bg-green-50 rounded-xl py-2"><p class="text-xl">❤️</p><p class="text-[10px] font-semibold">Cinta</p><p class="text-[10px] text-gray-500">Selamanya</p></div>
+      <div class="bg-amber-50 rounded-xl py-2"><p class="text-xl">✨</p><p class="text-[10px] font-semibold">Doa</p><p class="text-[10px] text-gray-500">Untukmu</p></div>
     </div>
 
-    <div class="flex gap-2 mt-5">
-      <a id="btn-peluk" href="https://wa.me/628989921788?text=Sayang%2C%20aku%20udah%20dipeluk%20nih%20%F0%9F%A4%97%20Makasih%20ya%20kartu%20Natalnya%2C%20aku%20suka%20banget%20%E2%9D%A4%EF%B8%8F"
-         target="_blank"
-         class="btn-peluk flex-1 py-2.5 bg-red-600 text-white rounded-full text-[13px] font-semibold text-center shadow">
-         Kirim Peluk 🤗
-      </a>
-      <a id="btn-jawab" href="https://wa.me/628989921788?text=IYA%20SAYANG%2C%20AKU%20MAU%20RAYAIN%20NATAL%20BARENG%20KAMU%20TERUS%20%F0%9F%8E%84%E2%9D%A4%EF%B8%8F"
-         target="_blank"
-         class="btn-peluk flex-1 py-2.5 bg-green-600 text-white rounded-full text-[13px] font-semibold text-center shadow">
-         Jawab Iya? 💌
-      </a>
-    </div>
-    <p id="teks-peluk" class="hidden text-center text-[13px] font-semibold text-red-600 mt-3">Kamu udah dipeluk sama Syarif, erat banget! <span class="hati">❤️</span> <span id="count-peluk">1</span>x peluk terkirim!</p>
-    <p id="teks-jawab" class="hidden text-center text-[13px] font-semibold text-green-600 mt-3">Yeayy! Kamu bilang IYA! Natal tahun ini jadi Natal terbaik! 🎄❤️</p>
+    <div class="mt-5">
+  <a id="btn-jawab" href="https://wa.me/628989921788?text=Sayang%2C%20kartu%20Natalmu%20sudah%20sampai%20di%20hatiku%20%F0%9F%8E%84%E2%9D%A4%EF%B8%8F%0A%0ATerima%20kasih%20sudah%20menjadi%20hadiah%20terindah%20dalam%20hidupku.%20Iya%2C%20aku%20mau%20merayakan%20Natal%20bersamamu%2C%20tahun%20ini%20dan%20di%20setiap%20Natal%20berikutnya.%20Aku%20sayang%20kamu%2C%20hari%20ini%2C%20besok%2C%20dan%20selamanya%20%F0%9F%92%95"
+     target="_blank" rel="noopener"
+     class="btn-peluk block w-full py-3 bg-green-600 text-white rounded-full text-[13px] md:text-sm font-semibold text-center">
+     Balas Pesan 💌
+  </a>
+</div>
+    <p id="teks-jawab" class="hidden text-center text-[13px] font-semibold text-green-600 mt-3">Yeay! Kamu bilang IYA! Natal tahun ini jadi Natal terbaik! 🎄❤️</p>
 
-    <p class="text-center text-[11px] text-gray-400 mt-5">Dibuat dengan cinta, oleh<br/><strong class="text-neutral-800">Syarif Usman Rangkuti</strong></p>
+    <p class="text-center text-[11px] text-gray-400 mt-5">Merry Christmas to you and your family!<br/><strong class="text-neutral-800">Syarif Usman Rangkuti</strong></p>
   </div>
-  <button id="btn-ulang" class="mt-3 w-full text-xs text-slate-600 underline">↩ Tutup &amp; Masukkan Lagi ke Amplop</button>
+  <button id="btn-ulang" class="mt-3 w-full text-xs text-white/70 underline">↩ Tutup dan Masukkan Kembali ke Amplop</button>
 </div>
 
 <script>
-  // LAMPU HIAS
-  const tali = document.getElementById('tali');
-  for(let i=0;i<22;i++){ const b=document.createElement('span'); b.className='bohlam'; tali.appendChild(b); }
-
   // SALJU
-  const bentuk = ['❄','❅','❆','✦'];
   function buatSalju(){
     const s = document.createElement('div');
     s.className = 'salju';
-    s.textContent = bentuk[Math.floor(Math.random()*bentuk.length)];
-    s.style.fontSize = (Math.random()*14+10)+'px';
+    const size = Math.random()*6+3;
+    s.style.width = size+'px'; s.style.height = size+'px';
     s.style.left = Math.random()*100+'vw';
-    s.style.opacity = Math.random()*.4+.6;
-    s.style.animationDuration = (Math.random()*4+4)+'s';
+    s.style.animationDuration = (Math.random()*4+3)+'s';
     document.body.appendChild(s);
-    setTimeout(()=>s.remove(), 8500);
+    setTimeout(()=>s.remove(), 7000);
   }
-  setInterval(buatSalju, 220);
+  setInterval(buatSalju, 150);
 
   // BUKA AMPLOP
   const amplop = document.getElementById('amplop');
   amplop.addEventListener('click', () => {
     amplop.classList.add('buka');
     document.getElementById('musik').play().catch(()=>{});
-    document.getElementById('btn-musik').textContent = '⏸️ Matikan Musik';
+    document.getElementById('btn-musik').textContent = '⏸️ Jeda Musik';
     buatConfetti();
     setTimeout(()=>{
       document.getElementById('layar-amplop').style.display='none';
-      document.getElementById('layar-kartu').classList.add('tampil');
+      const k = document.getElementById('layar-kartu');
+      k.classList.add('tampil');
     }, 800);
   });
 
   // MUSIK
   const musik = document.getElementById('musik');
   document.getElementById('btn-musik').addEventListener('click', ()=>{
-    if(musik.paused){ musik.play().catch(()=>{}); document.getElementById('btn-musik').textContent='⏸️ Matikan Musik'; }
+    if(musik.paused){ musik.play().catch(()=>{}); document.getElementById('btn-musik').textContent='⏸️ Jeda Musik'; }
     else{ musik.pause(); document.getElementById('btn-musik').textContent='🎵 Putar Musik'; }
   });
-
-  // PELUK & JAWAB
-  let peluk = 0;
-  document.getElementById('btn-peluk').addEventListener('click', ()=>{
-    peluk++;
-    document.getElementById('teks-peluk').classList.remove('hidden');
-    document.getElementById('count-peluk').textContent = peluk;
-    buatConfetti();
-  });
+  // BALAS
   document.getElementById('btn-jawab').addEventListener('click', ()=>{
     document.getElementById('teks-jawab').classList.remove('hidden');
     buatConfetti();
@@ -202,16 +141,15 @@
 
   // CONFETTI
   function buatConfetti(){
-    const warna = ['#ef4444','#22c55e','#f59e0b','#ec4899','#3b82f6','#a855f7'];
-    for(let i=0;i<50;i++){
+    const warna = ['#ef4444','#22c55e','#f59e0b','#ec4899','#fff'];
+    for(let i=0;i<40;i++){
       const c = document.createElement('div');
       c.className='confetti';
       c.style.left = Math.random()*100+'vw';
       c.style.background = warna[Math.floor(Math.random()*warna.length)];
-      c.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
       c.style.animationDelay = (Math.random()*0.5)+'s';
       document.body.appendChild(c);
-      setTimeout(()=>c.remove(), 3600);
+      setTimeout(()=>c.remove(), 3500);
     }
   }
 </script>
