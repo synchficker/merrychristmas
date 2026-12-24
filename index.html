@@ -29,6 +29,18 @@
   .btn-peluk:hover{ transform:scale(1.05); }
   .confetti{ position:fixed; width:10px; height:10px; top:-10px; z-index:50; pointer-events:none; animation: jatuhConfetti 3s linear forwards; }
   @keyframes jatuhConfetti{ to{ transform:translateY(110vh) rotate(720deg); opacity:0; } }
+  .modal{ margin:auto; width:min(360px,92vw); max-height:85dvh; padding:0; border:0; border-radius:24px; background:#fff; color:#262626; text-align:center; }
+  .modal::backdrop{ background:rgba(15,23,42,.75); }
+  .modal[open]{ animation:muncul .3s ease; }
+  .kepala{ color:#fff; padding:1.25rem; font-size:2rem; }
+  .kepala h3{ font-size:1.35rem; }
+  .isi{ padding:1.25rem; font-size:.875rem; line-height:1.7; }
+  .isi p{ margin-bottom:.75rem; }
+  .nominal{ font-size:2.25rem; font-weight:600; color:#b91c1c; }
+  .catatan{ font-size:.7rem; color:#737373; }
+  .klaim{ display:block; margin-bottom:.75rem; padding:.7rem; border-radius:99px; background:#166534; color:#fff; font-weight:600; }
+  .klaim[hidden]{ display:none; }
+  .tutup{ width:100%; padding:.7rem; border-radius:99px; background:#f1f5f9; font-weight:600; }
 </style>
 </head>
 <body class="flex items-center justify-center pt-16 text-white">
@@ -75,9 +87,9 @@
     </p>
 
     <div class="grid grid-cols-3 gap-2 mt-5 text-center">
-      <div class="bg-red-50 rounded-xl py-2"><p class="text-xl">🎁</p></div>
-<div class="bg-green-50 rounded-xl py-2"><p class="text-xl">❤️</p></div>
-<div class="bg-amber-50 rounded-xl py-2"><p class="text-xl">✨</p></div>
+      <button type="button" data-modal="m-kado" aria-label="Buka kado" class="bg-red-50 rounded-xl py-2 text-xl transition hover:scale-105 active:scale-95">🎁</button>
+<button type="button" data-modal="m-puisi" aria-label="Baca puisi cinta" class="bg-green-50 rounded-xl py-2 text-xl transition hover:scale-105 active:scale-95">❤️</button>
+<button type="button" data-modal="m-doa" aria-label="Baca doa Natal" class="bg-amber-50 rounded-xl py-2 text-xl transition hover:scale-105 active:scale-95">✨</button>
     </div>
 
     <div class="mt-5">
@@ -153,6 +165,37 @@
       setTimeout(()=>c.remove(), 3500);
     }
   }
+</script>
+<dialog id="m-kado" class="modal" aria-labelledby="j-kado">
+  <div class="kepala" style="background:#b91c1c"><span>🎁</span><h3 id="j-kado" class="font-judul">Kado Natal</h3></div>
+  <div class="isi"><p>Ada hadiah Natal kecil untukmu, Sayang.</p>
+    <p class="nominal">Rp.300.000</p>
+    <p>Dari Syarif Usman Rangkuti ke Akun +6289502662742, lewat DANA 💙</p>
+    <a id="klaim" class="klaim" target="_blank" rel="noopener" hidden>Klaim</a>
+    <p class="catatan">Maaf, pesan ini hanya uji coba saja.</p>
+    <form method="dialog"><button class="tutup">Tutup</button></form>
+  </div>
+</dialog>
+<dialog id="m-puisi" class="modal" aria-labelledby="j-puisi">
+  <div class="kepala" style="background:#166534"><span>❤️</span><h3 id="j-puisi" class="font-judul">Sebait Puisi</h3></div>
+  <div class="isi"><p>Selamat Natal, temanku tersayang,<br>Semoga sukacitamu berlimpah ruah,<br>Aku di sini mendoakan dari jauh,<br>Agar hidupmu selalu indah dan berkah.</p>
+    <p>Selamat Natal. Semoga terang yang datang malam ini, ikut menjaga langkahmu ke mana pun kamu pergi.</p>
+    <form method="dialog"><button class="tutup">Tutup</button></form>
+  </div>
+</dialog>
+<dialog id="m-doa" class="modal" aria-labelledby="j-doa">
+  <div class="kepala" style="background:#92400e"><span>✨</span><h3 id="j-doa" class="font-judul">Doa untukmu</h3></div>
+  <div class="isi"><p>Selamat Natal, Sayangku. Semoga Allah senantiasa memberkahi hidupmu dengan kesehatan, rezeki yang lancar, dan kebahagiaan bersama keluarga. Semoga kita selalu rukun dalam perbedaan ya...</p>
+    <p>Amin. 🙏</p>
+    <form method="dialog"><button class="tutup">Tutup</button></form>
+  </div>
+</dialog>
+<script>
+  // Tempel link DANA Kaget asli di sini agar tombol "Ambil hadiahnya" muncul
+  const LINK_DANA_KAGET = '';
+  if (LINK_DANA_KAGET) { const a = document.getElementById('klaim'); a.href = LINK_DANA_KAGET; a.hidden = false; }
+  document.querySelectorAll('[data-modal]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.modal).showModal()));
+  document.querySelectorAll('.modal').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 </script>
 </body>
 </html>
